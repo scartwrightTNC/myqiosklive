@@ -269,6 +269,11 @@ class KioskApp {
         const successMsg = document.getElementById('settings-success');
         successMsg.classList.remove('hidden');
         setTimeout(() => successMsg.classList.add('hidden'), 3000);
+        
+        // Refresh page after 2 seconds to apply all changes
+        setTimeout(() => {
+            location.reload();
+        }, 2000);
     }
 
     changePassword() {
