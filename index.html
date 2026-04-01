@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MyQiosk Live</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MyQiosk Live">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="kiosk-container">
+        <iframe id="content-frame" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+    </div>
+
+    <div id="inactivity-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Are you still there?</h2>
+            <p>This session will reset in <span id="countdown">30</span> seconds</p>
+            <button id="continue-btn" class="primary-btn">Continue Session</button>
+        </div>
+    </div>
+
+    <div id="admin-panel" class="admin-panel hidden">
+        <div class="admin-content">
+            <div class="admin-header">
+                <h2>Admin Panel</h2>
+                <button id="close-admin" class="close-btn">&times;</button>
+            </div>
+            
+            <div id="login-section" class="admin-section">
+                <h3>Enter Password</h3>
+                <input type="password" id="admin-password" placeholder="Admin Password">
+                <button id="login-btn" class="primary-btn">Login</button>
+                <p id="login-error" class="error-msg hidden">Incorrect password</p>
+            </div>
+
+            <div id="settings-section" class="admin-section hidden">
+                <div class="setting-group">
+                    <label for="website-url">Website URL</label>
+                    <input type="url" id="website-url" placeholder="https://example.com">
+                    <button id="test-url-btn" class="secondary-btn">Test URL</button>
+                </div>
+
+                <div class="setting-group">
+                    <label for="timeout-duration">Inactivity Timeout (minutes): <span id="timeout-value">5</span></label>
+                    <input type="range" id="timeout-duration" min="1" max="30" value="5">
+                </div>
+
+                <div class="setting-group">
+                    <label for="new-password">Change Admin Password</label>
+                    <input type="password" id="new-password" placeholder="New Password">
+                    <input type="password" id="confirm-password" placeholder="Confirm Password">
+                    <button id="change-password-btn" class="secondary-btn">Update Password</button>
+                    <p id="password-error" class="error-msg hidden"></p>
+                </div>
+
+                <div class="setting-group">
+                    <label for="brand-color">Brand Color</label>
+                    <input type="color" id="brand-color" value="#4CAF50">
+                </div>
+
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="enable-gesture">
+                        Enable Admin Gesture (Triple-tap top-right corner)
+                    </label>
+                </div>
+
+                <div class="setting-group">
+                    <label for="gesture-corner">Gesture Corner</label>
+                    <select id="gesture-corner">
+                        <option value="top-right">Top Right</option>
+                        <option value="top-left">Top Left</option>
+                        <option value="bottom-right">Bottom Right</option>
+                        <option value="bottom-left">Bottom Left</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button id="save-settings-btn" class="primary-btn">Save Settings</button>
+                    <button id="reset-defaults-btn" class="danger-btn">Reset to Defaults</button>
+                </div>
+
+                <p id="settings-success" class="success-msg hidden">Settings saved successfully!</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="triple-tap-zone" class="tap-zone"></div>
+
+    <script src="kiosk.js"></script>
+    <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js')
+          .then(function(registration) {
+            console.log('ServiceWorker registration successful');
+          })
+          .catch(function(err) {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+      });
+    }
+    </script>
+</body>
+</html>
